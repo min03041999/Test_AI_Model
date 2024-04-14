@@ -1,0 +1,14 @@
+image: node:latest
+
+stages:
+  - build
+
+test_build:
+  stage: build
+  only:
+    - main
+  before_script:
+    - npm install
+  script:
+    - npm run build
+    - if [[ $? -eq 0 ]]; then node ci.on_success; else node ci.on_failure; fi
