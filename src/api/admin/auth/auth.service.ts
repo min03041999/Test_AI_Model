@@ -10,8 +10,8 @@ import {
 import { includeFields } from '../../../helpers/prisma.helper'
 import { isNullOrEmpty } from '../../../helpers/util.helper'
 import {
-  AutoExpirationEnabled,
-  UniqueCheckEnabled,
+  PASSWORD_AUTO_EXPIRATION_ENABLED,
+  PASSWORD_UNIQUE_CHECK_ENABLED,
 } from '../../../models/shared/constants'
 import { CommonService } from '../../../services/common.service'
 import { DbClientService } from '../../../services/db-client.service'
@@ -99,7 +99,7 @@ export class AuthService {
   async loginClient(user: User, ip: string) {
     let changePasswordRequired = isNullOrEmpty(user.lastPasswordChangedAt)
     if (!changePasswordRequired) {
-      if (AutoExpirationEnabled) {
+      if (PASSWORD_AUTO_EXPIRATION_ENABLED) {
         const days = this.commonService
           .getDateJs()
           .diff(user.lastPasswordChangedAt, 'days')
@@ -201,7 +201,7 @@ export class AuthService {
       where: { id: userId },
     })
     validatePassword(user.username, newPassword, confirmPassword)
-    if (UniqueCheckEnabled) {
+    if (PASSWORD_UNIQUE_CHECK_ENABLED) {
       const isNewFirstPasswordMatching = await compareHash(
         newPassword,
         user.hashedPassword,

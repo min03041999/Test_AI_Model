@@ -17,7 +17,7 @@ import {
   getUser,
   getUserId,
 } from '../../../helpers/common.helper'
-import { AdminPath, PROD_MODE } from '../../../models/shared/constants'
+import { ADMIN_PATH, PROD_MODE } from '../../../models/shared/constants'
 import { ZodPipe } from '../../../pipes/zod.pipe'
 import {
   ChangePasswordDto,
@@ -37,7 +37,7 @@ import { AdminJwtRefreshAuthGuard } from './jwt-refresh.strategy'
 import { AdminLocalAuthGuard } from './local.strategy'
 import ms = require('ms')
 
-@Controller(`${AdminPath}/auth`)
+@Controller(`${ADMIN_PATH}/auth`)
 export class AdminAuthController {
   constructor(
     private configService: ConfigService,

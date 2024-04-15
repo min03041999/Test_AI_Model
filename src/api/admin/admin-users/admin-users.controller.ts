@@ -20,7 +20,7 @@ import {
   ModifyAdminUserDto,
   ModifyAdminUserSchema,
 } from '../../../models/entities/user'
-import { AdminPath, DEV_MODE } from '../../../models/shared/constants'
+import { ADMIN_PATH, DEV_MODE } from '../../../models/shared/constants'
 import { PagingQuery } from '../../../models/shared/pagination'
 import { ZodIdPipe } from '../../../pipes/zod-id.pipe'
 import { ZodPipe } from '../../../pipes/zod.pipe'
@@ -28,7 +28,7 @@ import { PagingSchema } from '../../../schema/base.schema'
 import { AdminJwtAccessAuthGuard } from '../auth/jwt-access.strategy'
 import { AdminUsersService } from './admin-users.service'
 
-@Controller(`${AdminPath}/admin-users`)
+@Controller(`${ADMIN_PATH}/admin-users`)
 @UseGuards(AdminJwtAccessAuthGuard)
 export class AdminUsersController {
   constructor(private readonly adminUsersService: AdminUsersService) {}

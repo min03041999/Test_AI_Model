@@ -1,6 +1,6 @@
 import { ForbiddenException } from '@nestjs/common'
 import * as bcrypt from 'bcryptjs'
-import { ComplexityCheckEnabled } from '../models/shared/constants'
+import { PASSWORD_COMPLEXITY_CHECK_ENABLED } from '../models/shared/constants'
 import { hasLower, hasNumber, hasPunctuation, hasUpper } from './string.helper'
 import { isNullOrEmpty } from './util.helper'
 
@@ -30,7 +30,7 @@ export function validatePassword(
       'The password cannot be the same as the username',
     )
   }
-  if (ComplexityCheckEnabled) {
+  if (PASSWORD_COMPLEXITY_CHECK_ENABLED) {
     if (password.length < 8) {
       throw new ForbiddenException('Password must be at least 8 characters')
     }
